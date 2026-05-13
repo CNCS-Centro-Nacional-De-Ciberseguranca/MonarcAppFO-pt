@@ -96,14 +96,14 @@ log "Step 2 — applying db-bootstrap/monarc_data.sql …"
 $MYSQL "$DB_COMMON" < db-bootstrap/monarc_data.sql
 log "  → done."
 
-# ── Step 3: Front-office migrations ──────────────────────────────────────────
-log "Step 3 — running frontoffice Phinx migrations …"
-php vendor/robmorgan/phinx/bin/phinx migrate -c vendor/monarc/frontoffice/migrations/phinx.php
+# ── Step 3: Core migrations ───────────────────────────────────────────────────
+log "Step 3 — running core Phinx migrations …"
+php vendor/robmorgan/phinx/bin/phinx migrate -c vendor/monarc/core/migrations/phinx.php
 log "  → done."
 
-# ── Step 4: Core migrations ───────────────────────────────────────────────────
-log "Step 4 — running core Phinx migrations …"
-php vendor/robmorgan/phinx/bin/phinx migrate -c vendor/monarc/core/migrations/phinx.php
+# ── Step 4: Front-office migrations ──────────────────────────────────────────
+log "Step 4 — running frontoffice Phinx migrations …"
+php vendor/robmorgan/phinx/bin/phinx migrate -c vendor/monarc/frontoffice/migrations/phinx.php
 log "  → done."
 
 
