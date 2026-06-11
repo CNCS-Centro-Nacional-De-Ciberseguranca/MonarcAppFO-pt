@@ -1,0 +1,757 @@
+[
+  {
+    "level": "Básico",
+    "control_code": "GR.CO-3",
+    "medida": "É recomendado que os requisitos legais e regulamentares relativos à cibersegurança sejam identificados e aplicados."
+  },
+  {
+    "level": "Básico",
+    "control_code": "GR.CO-4",
+    "medida": "É recomendado que sejam identificados e documentados os serviços críticos, dos quais as partes interessadas externas dependem."
+  },
+  {
+    "level": "Básico",
+    "control_code": "GR.CO-5",
+    "medida": "É recomendado que os requisitos necessários para garantir o suporte de serviços críticos sejam identificados e registados."
+  },
+  {
+    "level": "Básico",
+    "control_code": "GR.CO-6",
+    "medida": "É recomendado que sejam identificados, documentados, classificados e priorizados os serviços críticos externos dos quais a entidade depende, numa lógica de compreensão do seu papel na cadeia de abastecimento. É recomendado que a entidade comunique às partes interessadas esta identificação, respeitando sempre o princípio da necessidade de saber. É recomendado que a entidade inclua no processo de gestão dos riscos esta identificação."
+  },
+  {
+    "level": "Básico",
+    "control_code": "GR.GR-2",
+    "medida": "Identificar, aprovar, gerir e manter atualizados os processos de gestão dos riscos de cibersegurança."
+  },
+  {
+    "level": "Básico",
+    "control_code": "GR.FR-1",
+    "medida": "É recomendado que os órgãos de gestão, direção e administração disponibilizem os recursos necessários para a melhoria contínua da cibersegurança."
+  },
+  {
+    "level": "Básico",
+    "control_code": "GR.FR-4",
+    "medida": "Definir uma Política de Uso Aceitável, que seja abrangente para toda a entidade e que defina as regras para a utilização segura e responsável dos seus ativos. Disponibilizar a Política de Uso Aceitável ao pessoal aquando da sua entrada, sensibilizando-os para garantir o cumprimento da mesma."
+  },
+  {
+    "level": "Básico",
+    "control_code": "GR.PP-1",
+    "medida": "Definir, documentar e atualizar a Política de Cibersegurança aprovada pelos órgãos de gestão, direção e administração, que inclua a identificação e atribuição de funções e responsabilidades em cibersegurança. Divulgar a política internamente."
+  },
+  {
+    "level": "Básico",
+    "control_code": "GR.PP-2",
+    "medida": "Definir, aprovar, implementar e atualizar o Plano de Resposta a Incidentes com a devida atribuição e identificação de funções e responsabilidades."
+  },
+  {
+    "level": "Básico",
+    "control_code": "GR.CA-7",
+    "medida": "Efetuar avaliações do risco da cadeia de abastecimento pelo menos uma vez por ano ou sempre que relevante."
+  },
+  {
+    "level": "Básico",
+    "control_code": "ID.GA-1",
+    "medida": "Os equipamentos e os demais recursos físicos geridos ou detidos pela entidade são inventariados. É recomendado que o inventário seja documentado e atualizado."
+  },
+  {
+    "level": "Básico",
+    "control_code": "ID.GA-2",
+    "medida": "É recomendado que o inventário de recursos lógicos reflita as plataformas de software e aplicações que são geridos ou detidos pela entidade. É recomendado que o inventário seja documentado e atualizado."
+  },
+  {
+    "level": "Básico",
+    "control_code": "ID.GA-4",
+    "medida": "Incluir no seu inventário de ativos os serviços prestados por fornecedores que utiliza e dos quais depende."
+  },
+  {
+    "level": "Básico",
+    "control_code": "ID.GA-5",
+    "medida": "É recomendado que os ativos sejam classificados de acordo com a sua criticidade e valor dos mesmos."
+  },
+  {
+    "level": "Básico",
+    "control_code": "ID.GA-7",
+    "medida": "Realizar atualizações de segurança dos seus sistemas regularmente e aplicar patches adequados nas suas aplicações e sistemas, sempre que possível. Na eventual impossibilidade da aplicação de atualizações de segurança, aplicar controlos compensatórios em função do risco. Garantir a manutenção periódica dos equipamentos e demais recursos físicos existentes. A entidade aprova as ações de manutenção de software e hardware."
+  },
+  {
+    "level": "Básico",
+    "control_code": "ID.AR-1",
+    "medida": "Identificar vulnerabilidades dos seus ativos."
+  },
+  {
+    "level": "Básico",
+    "control_code": "ID.AR-4",
+    "medida": "Determinar e registar, no processo de gestão dos riscos, a probabilidade de concretização de ameaças e avaliar os respetivos potenciais impactos."
+  },
+  {
+    "level": "Básico",
+    "control_code": "ID.AR-5",
+    "medida": "Realizar avaliações do risco com base na análise de ameaças, vulnerabilidades, probabilidades e impactos nos processos e em todos os ativos que garantam a continuidade do funcionamento das redes e sistemas de informação que utilizam, incluindo os ativos que garantam a prestação dos serviços críticos."
+  },
+  {
+    "level": "Básico",
+    "control_code": "ID.AR-6",
+    "medida": "A entidade implementa controlos de segurança para os riscos identificados."
+  },
+  {
+    "level": "Básico",
+    "control_code": "ID.AR-7",
+    "medida": "Tratar as vulnerabilidades que tenha conhecimento."
+  },
+  {
+    "level": "Básico",
+    "control_code": "ID.MC-3",
+    "medida": "Efetuar avaliações pós-incidentes para identificar as lições aprendidas e, consequentemente, melhorar os processos/procedimentos/tecnologias para reforçar a sua ciber-resiliência."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.GA-1",
+    "medida": "É recomendado que as identidades e credenciais de dispositivos, serviços e utilizadores sejam geridas. É recomendado que a entidade implemente uma Política de Palavra-passe e uma Política de Gestão de Identidades, Autenticação e Controlo de Acessos."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.GA-3",
+    "medida": "Implementar autenticação multifator (MFA) nos acessos remotos e contas privilegiadas."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.GA-5",
+    "medida": "É recomendado que as permissões de acesso dos utilizadores aos sistemas da entidade sejam definidas e geridas, em conformidade com a Política de Gestão de Identidades, Autenticação e Controlo de Acessos existente, sendo que as permissões de acesso sejam revistas periodicamente. É recomendado que os acessos aos dados, informações e tecnologias críticas sejam identificados de acordo com o princípio do menor privilégio. É recomendado que a entidade garanta que não são atribuídos privilégios de administração por defeito."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.GA-6",
+    "medida": "Definir quais são as zonas de acesso restrito que alojam informação confidencial, e/ou redes e/ou sistemas de informação e protegê-las."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.GA-7",
+    "medida": "Definir e documentar a lista de utilizadores e dispositivos com permissão para aceder remotamente às suas redes e sistemas. Implementar controlos de segurança adequados para proteger as suas redes e sistemas quando acedidos remotamente."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.FC-1",
+    "medida": "Garantir que o pessoal é sensibilizado em matéria de cibersegurança e que os mesmos participam em ações de sensibilização periodicamente."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.FC-2",
+    "medida": "Assegurar que os membros dos órgãos de gestão, direção e administração completam formações periódicas em matéria de cibersegurança."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.SD-2",
+    "medida": "Implementar mecanismos criptográficos para o acesso aos dados e informação considerada crítica/sensível."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.SD-5",
+    "medida": "É recomendado que sejam realizadas regularmente cópias de segurança de dados críticos para garantir a continuidade de negócio. É recomendado que a entidade armazene as cópias de segurança num sistema distinto do dispositivo no qual os dados originais estão alojados."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.SP-1",
+    "medida": "Manter uma configuração base de redes e sistemas de informação que incorpora os princípios de segurança."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.SP-2",
+    "medida": "É recomendado que os logs dos ativos sejam recolhidos, guardados, protegidos e revistos regularmente. É recomendado que a definição da duração do armazenamento dos logs tenha em conta a análise do risco dos sistemas e das atividades e o princípio da proporcionalidade."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.SP-3",
+    "medida": "Impedir a instalação e execução de software não autorizado. Implementar tecnologias de filtro de rede, e-mail e web."
+  },
+  {
+    "level": "Básico",
+    "control_code": "PR.RI-1",
+    "medida": "É recomendado que as firewalls sejam instaladas, configuradas e as suas regras permanentemente atualizadas em todas as redes da entidade. É recomendado que a entidade proteja a integridade da rede dos seus sistemas críticos através da incorporação da segmentação e segregação da rede. É recomendado que todos os pontos de acesso a redes sem fio da entidade sejam configurados de forma segura, geridos e monitorizados de forma a prevenir acessos não autorizados e assegurar a integridade da rede."
+  },
+  {
+    "level": "Básico",
+    "control_code": "DE.MC-1",
+    "medida": "É recomendado que sejam corretamente configuradas, instaladas e atualizadas soluções de monitorização de tráfego da rede, nomeadamente, através de firewalls e proteção contra atividade não autorizada e potencialmente maliciosa."
+  },
+  {
+    "level": "Básico",
+    "control_code": "DE.MC-4",
+    "medida": "Instalar e atualizar ferramentas de monitorização de postos cliente (endpoints) por forma a detetar atividade maliciosa."
+  },
+  {
+    "level": "Básico",
+    "control_code": "DE.MC-5",
+    "medida": "Definir uma lista de aplicações aprovadas para uso em ativos corporativos. É recomendado que todas as exceções sejam aprovadas e documentadas. Em caso de utilização de dispositivos pessoais para fins profissionais, definir, na sua Política de Uso Aceitável, critérios para a utilização de dispositivos pessoais no trabalho (BYOD)."
+  },
+  {
+    "level": "Básico",
+    "control_code": "DE.AE-2",
+    "medida": "É recomendado que a funcionalidade de recolha de eventos de segurança dos sistemas e aplicações esteja ativa, e que esta informação seja analisada e preservada através de cópias de segurança, durante um período previamente definido pela entidade."
+  },
+  {
+    "level": "Básico",
+    "control_code": "DE.AE-6",
+    "medida": "Definir os limites a considerar quando um evento, conjunto de eventos ou correlação de múltiplos eventos, configura um incidente."
+  },
+  {
+    "level": "Básico",
+    "control_code": "RS.GI-1",
+    "medida": "É recomendado que o Plano de Resposta a Incidentes inclua as funções, as responsabilidades e as competências dos envolvidos e seja executado durante ou logo após um incidente."
+  },
+  {
+    "level": "Básico",
+    "control_code": "RS.NC-1",
+    "medida": "Comunicar ao seu pessoal, de forma clara e simples, a ocorrência de incidentes. É recomendado que os incidentes com impacto significativo sejam notificados à autoridade competente nos termos do Regime Jurídico da Cibersegurança."
+  },
+  {
+    "level": "Básico",
+    "control_code": "RC.PR-1",
+    "medida": "É recomendado que sejam desenvolvidos e executados procedimentos de recuperação de incidentes, de acordo com o Plano de Resposta a Incidentes."
+  },
+  {
+    "level": "Básico",
+    "control_code": "RC.PR-3",
+    "medida": "É recomendado que a integridade das cópias de segurança seja verificada antes da sua utilização no âmbito da recuperação pós-incidente."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.CO-1",
+    "medida": "É recomendado que a missão, visão, estratégia de gestão dos riscos e objetivos da entidade sejam definidas, comunicadas e priorizadas. É recomendado que a entidade defina, inclusive, as prioridades em matéria de cibersegurança."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.CO-4",
+    "medida": "É recomendado que os serviços críticos da entidade, dos quais as partes interessadas dependem, sejam classificados, priorizados e integrados no processo de gestão dos riscos."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.CO-5",
+    "medida": "Implementar mecanismos de redundância para garantir a disponibilidade dos serviços críticos. Definir, aprovar e implementar um Plano de Continuidade de Negócio contendo planos e tempos de resposta para a recuperação dos serviços críticos e respetivos processos."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.GR-1",
+    "medida": "Definir, registar, aprovar, rever regularmente e comunicar internamente, o seu apetite e tolerância ao risco."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.GR-2",
+    "medida": "Garantir que os seus processos de gestão dos riscos de cibersegurança estão incluídos na estratégia transversal da gestão dos riscos da entidade."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.GR-3",
+    "medida": "Definir e comunicar às partes interessadas a sua estratégia de tratamento do risco, respeitando sempre o princípio da necessidade de saber."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.GR-4",
+    "medida": "Estabelecer um canal de comunicação interno, para partilha de informação sobre os riscos de cibersegurança, com os órgãos de gestão, direção e administração e restantes áreas relevantes."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.GR-5",
+    "medida": "A entidade define uma metodologia para a gestão dos riscos de cibersegurança que permita identificar, registar, calcular, categorizar e priorizar os riscos de cibersegurança. É recomendado que a entidade aloque recursos suficientes e proporcionais à gestão do risco de cibersegurança, às funções, responsabilidades e políticas da entidade. É recomendado que as funções, responsabilidades e autoridades de cibersegurança dentro da entidade sejam documentadas, aprovadas, comunicadas, alinhadas com as funções internas e entidades externas, e atualizadas."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.FR-4",
+    "medida": "Desenvolver e manter medidas de cibersegurança associadas à gestão dos recursos humanos, aplicável no recrutamento, durante o contrato e após o seu término."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.PP-1",
+    "medida": "Definir, aprovar e implementar uma Política de Classificação e Gestão de Dados."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.PP-3",
+    "medida": "Definir, aprovar, implementar e atualizar o Plano de Recuperação de Desastres com a devida atribuição e identificação de funções e responsabilidades."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.CA-3",
+    "medida": "Identificar, aprovar, gerir e manter atualizados, sempre que ocorram alterações, os riscos de cibersegurança associados à cadeia de abastecimento. Incluir os processos de gestão dos riscos de cibersegurança da cadeia de abastecimento nos seus processos transversais de cibersegurança e de gestão dos riscos da entidade."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.CA-5",
+    "medida": "Definir e integrar requisitos de cibersegurança e os meios de partilha de informação sensível nos contratos e outros acordos a definir com fornecedores."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.CA-7",
+    "medida": "Mitigar os riscos identificados durante o processo de avaliação do risco da cadeia de abastecimento."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "GR.CA-8",
+    "medida": "Identificar o pessoal-chave dos fornecedores a incluir nas atividades previstas nos Plano de Resposta a Incidentes e Plano de Recuperação de Desastres."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "ID.GA-3",
+    "medida": "Criar diagramas de rede e sistemas que demonstrem a topologia da sua rede. Mapear os fluxos de comunicação entre os seus sistemas internos."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "ID.GA-7",
+    "medida": "Definir, aprovar e implementar uma Política de Gestão do Ciclo de Vida de Ativos para garantir que são implementadas medidas necessárias para gerir a perda, má utilização, dano ou roubo de ativos. Planear, executar e documentar a manutenção preventiva e as reparações dos componentes críticos do seu sistema, de acordo com a Política de Gestão do Ciclo de Vida de Ativos."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "ID.GA-8",
+    "medida": "Garantir que os dados dos seus sistemas críticos e as informações sensíveis são destruídos de acordo com a Política de Classificação e Gestão de Dados definida e aprovada."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "ID.AR-1",
+    "medida": "Aprovar e implementar uma Política de Monitorização, Identificação e Documentação das Vulnerabilidades dos seus sistemas críticos e implementar a mesma através da definição de um processo, que esteja incluído na Política."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "ID.AR-5",
+    "medida": "É recomendado que as avaliações do risco sejam conduzidas, documentadas e atualizadas de forma contínua, com base nos critérios definidos na sua metodologia de gestão do risco."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "ID.AR-6",
+    "medida": "É recomendado que as respostas aos riscos sejam identificadas, priorizadas, planeadas, acompanhadas e comunicadas."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "ID.AR-7",
+    "medida": "Implementar processos de gestão de vulnerabilidades que incluam processamento, análise e correção de vulnerabilidades de fontes internas e externas. É recomendado que o processo de gestão de vulnerabilidades da entidade esteja alinhado com a Instrução Técnica de Divulgação Coordenada de Vulnerabilidades."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "ID.MC-3",
+    "medida": "Incluir nos seus planos e processos de gestão de cibersegurança, as melhorias derivadas da monitorização e avaliação periódicas, das medidas, controlos e processos de cibersegurança."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.GA-1",
+    "medida": "É recomendado que as credenciais dos sistemas sejam desativadas após um período específico de inatividade, como determinado na Política de Gestão de Identidades, Autenticação e Controlo de Acessos, a menos que isso comprometa o funcionamento seguro dos processos críticos. É recomendado que os sistemas críticos da entidade sejam monitorizados quanto à utilização atípica de credenciais dos sistemas."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.GA-2",
+    "medida": "Implementar procedimentos de acordo com o estabelecido na Política de Gestão de Identidades, Autenticação e Controlo de Acessos para verificar a identidade dos utilizadores antes de emitir as credenciais que dão acesso aos sistemas da entidade."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.GA-3",
+    "medida": "Realizar uma avaliação do risco das comunicações entre sistemas críticos. Como resultado da avaliação, aplicar mecanismos de autenticação aos utilizadores, dispositivos e outros ativos, adequados e proporcionais ao risco identificado. Implementar autenticação multifator (MFA) nos seus sistemas críticos."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.GA-5",
+    "medida": "Implementar mecanismos para apoiar a gestão de acessos aos seus sistemas críticos, incluindo a desativação, a monitorização, a comunicação e a eliminação de contas de utilizadores. Aplicar o princípio de segregação de funções na gestão de permissões de acesso. Gerir, documentar e rever regularmente as atribuições de privilégios elevados a utilizadores."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.GA-6",
+    "medida": "É recomendado que o acesso físico a zonas de acesso restrito da entidade seja monitorizado. É recomendado que o acesso físico a zonas de acesso restrito inclua medidas para situações de emergência."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.GA-7",
+    "medida": "Definir e implementar, de acordo com a Política de Gestão de Identidades, Autenticação e Controlo de Acessos, as restrições de utilização, os requisitos de ligação e as autorizações de acesso remoto ao ambiente dos sistemas críticos da entidade. É recomendado que as ações realizadas no âmbito de manutenções remotas sejam monitorizadas para análise de potenciais eventos que coloquem em causa a segurança dos sistemas. É recomendado que os acessos atribuídos para manutenções remotas sejam revogados assim que deixarem de ser necessários."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.FC-1",
+    "medida": "Realizar ações de formação periódicas para que o pessoal compreenda as suas funções, responsabilidades e prioridades específicas durante um incidente de cibersegurança, incluindo quais as ações a seguir para responder de forma eficaz. Incluir a sensibilização e a comunicação de ameaças internas na sua formação em cibersegurança, de forma a ajudar o pessoal a reconhecer e responder a potenciais ameaças internas."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.FC-2",
+    "medida": "Definir, implementar e atualizar periodicamente um plano estruturado de ações de formação em matéria de cibersegurança para o pessoal com funções especializadas em cibersegurança."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.SD-1",
+    "medida": "Implementar controlos de verificação da integridade da informação, do software e firmware para detetar alterações não autorizadas aos dados por si armazenados. É recomendado que a restrição da utilização de suportes de armazenamento amovíveis seja assegurada em conformidade com a Política de Uso Aceitável."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.SD-5",
+    "medida": "É recomendado que seja definida, aprovada e implementada uma Política de Cópias de Segurança que inclua regras internas formais para a realização das cópias de segurança. É recomendado que a entidade verifique e teste regularmente a disponibilidade e integridade das cópias de segurança, de forma independente ao ambiente protegido. É recomendado que seja definido e implementado um esquema de redundância aplicado às cópias de segurança da entidade. É recomendado que as cópias de segurança sejam mantidas em locais distintos e protegidas segundo os mesmos mecanismos de segurança."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.SP-1",
+    "medida": "Desenvolver, documentar e manter atualizada uma configuração base de segurança das suas redes e sistemas de informação."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.SP-2",
+    "medida": "É recomendado que os logs dos ativos sejam sincronizados utilizando uma fonte interna de relógio sincronizada com uma fonte de relógio oficial."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.SP-4",
+    "medida": "É recomendado que o ciclo de vida de desenvolvimento de sistemas e aplicações incorpore o princípio de segurança por defeito e princípio de segurança desde a conceção. Em caso de alterações e exceções durante o desenvolvimento de software, efetuar uma análise do impacto na segurança, num ambiente de teste separado, antes da implementação em produção."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.RI-1",
+    "medida": "É recomendado que a integridade da rede dos sistemas críticos seja protegida através da identificação, documentação e controlo das ligações entre os componentes do sistema e da limitação das ligações externas aos sistemas críticos da entidade. É recomendado que a entidade monitorize e controle as ligações e comunicações nos limites externos e nos principais limites internos dos seus sistemas críticos, implementando dispositivos e tecnologias de proteção."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.RI-2",
+    "medida": "É recomendado que o(s) ambiente(s) de desenvolvimento e teste seja(m) isolado(s) do ambiente de produção."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.RI-4",
+    "medida": "Garantir a implementação de controlos adequados para responder em tempo útil a eventuais disrupções às normais operações, em conformidade com o Plano de Continuidade de Negócios estabelecido. Garantir a existência de mecanismos que garantam a disponibilidade dos seus sistemas críticos, através de soluções de balanceamento de carga e redundâncias dos sistemas."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "PR.RI-5",
+    "medida": "Planear e disponibilizar a capacidade adequada dos recursos que processam o volume normal, atual e futuro, de informação dos sistemas críticos da entidade, redes, telecomunicações e armazenamento de dados."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "DE.MC-1",
+    "medida": "Monitorizar, identificar e bloquear comunicações, locais e remotas, não autorizadas às suas redes e sistemas críticos e remover conteúdo malicioso."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "DE.MC-2",
+    "medida": "Monitorizar o ambiente físico para identificar eventos potencialmente adversos."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "DE.MC-5",
+    "medida": "Incluir requisitos para a utilização de dispositivos móveis corporativos na sua Política de Uso Aceitável e monitorizar o cumprimento dos mesmos, nomeadamente no processo de gestão de eventos."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "DE.MC-6",
+    "medida": "É recomendado que todas as ligações aos sistemas, aplicações ou infraestrutura da entidade, efetuadas por fornecedores ou qualquer entidade externa, sejam monitorizadas e protegidas por forma a detetar eventos potencialmente adversos. É recomendado que a entidade garanta a contínua conformidade dos prestadores de serviços com as suas políticas e procedimentos e com os requisitos de segurança previamente definidos em contratos ou acordos."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "DE.MC-7",
+    "medida": "É recomendado que o hardware, software, ambientes em produção e respetivos dados sejam monitorizados para detetar eventos potencialmente adversos."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "DE.AE-1",
+    "medida": "Analisar a informação recolhida sobre os eventos detetados para filtrar eventos com impacto potencialmente relevante e identificar respetivas origens, alvos e métodos de ataque."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "DE.AE-4",
+    "medida": "É recomendado que as informações sobre eventos adversos sejam disponibilizadas ao pessoal autorizado e configuradas nos sistemas relevantes para a devida deteção, investigação e resposta."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "RS.GI-1",
+    "medida": "É recomendado que as ações de resposta a incidentes sejam coordenadas com as partes interessadas definidas no Plano de Resposta a Incidentes."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "RS.GI-2",
+    "medida": "É recomendado que as notificações de incidentes sejam triadas e validadas de acordo com o Plano de Resposta a Incidentes da entidade."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "RS.GI-3",
+    "medida": "Garantir que os incidentes de cibersegurança são categorizados de acordo com o nível de gravidade e impacto, e com os critérios de avaliação incluídos no Plano de Resposta a Incidentes. Utilizar uma taxonomia de categorização de incidentes."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "RS.GI-5",
+    "medida": "É recomendado que os critérios para iniciar a recuperação de incidentes estejam definidos e sejam aplicados."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "RS.NC-1",
+    "medida": "Partilhar informação sobre incidentes com as partes interessadas externas relevantes dentro do prazo estabelecido no seu Plano de Resposta a Incidentes."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "RS.MI-1",
+    "medida": "Conter e resolver os incidentes. É recomendado que as decisões de não contenção e não resolução de incidentes sejam documentadas."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "RC.PR-5",
+    "medida": "É recomendado que a integridade dos ativos restaurados seja verificada, que os sistemas e serviços sejam recuperados e que o seu estado de normal funcionamento seja confirmado."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "RC.PR-6",
+    "medida": "É recomendado que o fim da recuperação do incidente seja documentado e declarado com base em critérios pré-definidos."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "RC.CO-1",
+    "medida": "É recomendado que as atividades de recuperação e os progressos no restauro do normal funcionamento dos sistemas e aplicações da entidade sejam comunicados às partes interessadas internas e externas."
+  },
+  {
+    "level": "Substancial",
+    "control_code": "RC.CO-2",
+    "medida": "É recomendado que as atualizações públicas sobre a recuperação do incidente sejam partilhadas utilizando métodos de comunicação definidos e aprovados pela entidade."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "GR.CO-5",
+    "medida": "É recomendado que o Plano de Continuidade de Negócios seja testado."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "GR.GR-5",
+    "medida": "A entidade define, aprova e implementa uma Política de Gestão dos Riscos de Cibersegurança."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "GR.SP-2",
+    "medida": "É recomendado que a estratégia de gestão dos riscos de cibersegurança seja revista regularmente e adaptada para garantir a cobertura dos requisitos e riscos organizacionais."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "GR.SP-3",
+    "medida": "É recomendado que sejam definidos e implementados mecanismos de avaliação do desempenho da gestão dos riscos de cibersegurança."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "GR.CA-1",
+    "medida": "Definir, aprovar, implementar, rever e atualizar a Política de Gestão de Riscos da Cadeia de Abastecimento e o respetivo procedimento."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "GR.CA-5",
+    "medida": "É recomendado que os contratos e outros acordos com fornecedores integrem disposições legais que permitam a avaliação contínua da cibersegurança dos fornecedores e a correção de eventuais falhas identificadas."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "GR.CA-6",
+    "medida": "Antes de estabelecer relações contratuais com fornecedores, conduzir, sempre que possível, processos de devida diligência, com o objetivo de minimizar a sua exposição ao risco."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "GR.CA-7",
+    "medida": "Realizar avaliações da cibersegurança dos seus fornecedores em conformidade com o nível de exigência requerido."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "GR.CA-8",
+    "medida": "Incluir o pessoal-chave dos fornecedores nos seus exercícios e testes dos Plano de Resposta a Incidentes e Plano de Recuperação de Desastres."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "ID.GA-1",
+    "medida": "Utilizar ferramentas de suporte à gestão de equipamentos e os demais recursos físicos."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "ID.GA-2",
+    "medida": "Utilizar ferramentas ou aplicações de suporte à gestão de recursos lógicos."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "ID.GA-3",
+    "medida": "É recomendado que a entidade mapeie os fluxos de comunicação externos, e que os mesmos sejam documentados, devidamente aprovados e atualizados."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "ID.GA-6",
+    "medida": "É recomendado que os dados e respetivos metadados que a entidade trata sejam identificados e classificados de acordo com a Política de Classificação e Gestão de Dados."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "ID.GA-8",
+    "medida": "É recomendado que os processos de sanitização, físicos e digitais, sejam documentados e testados, para garantir a eficácia da destruição da informação."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "ID.GA-9",
+    "medida": "Estabelecer regras internas para a gestão de alterações, incluindo processos de avaliação e aprovação prévia de alterações. É recomendado que as alterações sejam testadas e validadas antes da sua implementação nos sistemas operacionais. Garantir a atualização dos seus procedimentos de forma a acompanhar as alterações efetuadas."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "ID.AR-1",
+    "medida": "Utilizar ferramentas de identificação e monitorização contínua das vulnerabilidades dos seus ativos. Realizar testes de intrusão regulares."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "ID.AR-6",
+    "medida": "Incluir na sua estratégia de tratamento dos riscos um plano de monitorização, revisão e melhoria contínua das respostas aos riscos."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "ID.AR-7",
+    "medida": "É recomendado que as vulnerabilidades registadas sejam analisadas e avaliadas sistematicamente. É recomendado que a entidade implemente mecanismos automatizados, para divulgar e acompanhar os esforços de correção de vulnerabilidades, recolhidas de fontes internas e externas, para as principais partes interessadas."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "ID.MC-2",
+    "medida": "É recomendado que os testes e exercícios de cibersegurança sejam utilizados para identificar pontos de melhoria dos processos da entidade. Realizar testes com partes interessadas."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.GA-1",
+    "medida": "É recomendado que as identidades e credenciais dos dispositivos, serviços e utilizadores sejam geridas através de mecanismos automatizados. Aplicar autenticação segura nas suas transações entre sistemas críticos, nomeadamente, a autenticação multifator (MFA), certificados criptográficos, tokens e chaves criptográficas."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.GA-2",
+    "medida": "Garantir a utilização de credenciais únicas associadas a cada utilizador, dispositivo e processo que interaja com os sistemas críticos da entidade. Garantir que todas as exceções estão documentadas e devidamente aprovadas."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.GA-3",
+    "medida": "É recomendado que a comunicação entre os sistemas da entidade e os sistemas externos (como os de parceiros, fornecedores ou prestadores de serviços, incluindo, serviços de computação em nuvem) seja enquadrada num acordo entre as entidades participantes. Implementar autenticação multifator (MFA) em todos os seus dispositivos e outros ativos de sistemas de informação, quando estes o permitam."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.GA-4",
+    "medida": "É recomendado que as afirmações de identidade sejam protegidas, transmitidas e verificadas."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.GA-5",
+    "medida": "Monitorizar o contexto em que ocorre a autenticação de utilizadores, e identificar os acessos realizados através de dispositivos, localizações e horários não habituais. Monitorizar as atividades realizadas por utilizadores com privilégios elevados."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.GA-6",
+    "medida": "É recomendado que os ativos alojados nas zonas de acesso restrito sejam fisicamente protegidos."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.GA-7",
+    "medida": "É recomendado que o acesso remoto aos sistemas críticos da entidade seja monitorizado. É recomendado que o acesso remoto seja realizado através de canais seguros, utilizando mecanismos de encriptação forte e protocolos seguros aprovados internamente, sendo que o mesmo se aplica a ações de manutenção remota."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.FC-1",
+    "medida": "Definir e implementar indicadores para avaliar a eficácia das ações de sensibilização e formação. Aplicar os resultados dos indicadores recolhidos, nos seus processos de melhoria contínua."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.SD-1",
+    "medida": "A entidade protege as informações dos seus sistemas críticos, consideradas críticas/sensíveis, enquanto estiverem armazenadas, utilizando mecanismos criptográficos."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.SD-2",
+    "medida": "Implementar controlos de segurança que garantam a confidencialidade e integridade da informação em trânsito, consoante a sua classificação, para todos os fluxos de dados e interfaces de comunicação para o exterior, de acordo com a Política de Classificação e Gestão de Dados, incluindo quando há recurso a suportes de armazenamento amovíveis. É recomendado que qualquer exceção à política seja devidamente registada."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.SD-3",
+    "medida": "Adotar controlos de segurança adequados para monitorizar os seus sistemas críticos nas fronteiras externas e nos pontos críticos internos, para evitar acessos e atividades não autorizadas, incluindo exfiltração de dados."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.SD-4",
+    "medida": "Implementar controlos de segurança para proteger os seus sistemas críticos ou limitar o impacto de ataques de negação de serviço."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.SD-5",
+    "medida": "É recomendado que o processo de verificação das cópias de segurança seja implementado em conformidade com os restantes processos, políticas e planos em matéria de cibersegurança da entidade (nomeadamente, o Plano de Continuidade de Negócio e o Plano de Resposta a Incidentes). É recomendado que as cópias de segurança dos sistemas críticos, nomeadamente, de sistemas operativos, configurações e aplicações, sejam separadas das cópias de segurança de informações críticas."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.SP-1",
+    "medida": "Configurar os seus sistemas críticos com base no princípio de funcionalidades mínimas e desativar todos os protocolos, portos e serviços desnecessários. Implementar controlos de segurança que prevejam os princípios de “deny-all” e “permit by exception”."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.SP-2",
+    "medida": "Assegurar que as falhas no processamento de logs nos seus sistemas geram alertas. É recomendado que a capacidade de retenção e registo de logs seja revista periodicamente e ampliada sempre que necessário. É recomendado que os logs gerados por sistemas críticos sejam armazenados em sistema autónomo."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.SP-4",
+    "medida": "É recomendado que, ao longo do ciclo de vida do desenvolvimento de software, as práticas de desenvolvimento seguro sejam integradas e o seu desempenho monitorizado."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.RI-1",
+    "medida": "Implementar servidores proxy autenticados para o tráfego de comunicações definido entre os sistemas críticos da entidade e as redes externas. Implementar controlos de segurança e de tolerância a falhas em dispositivos e tecnologias de proteção. Controlar os fluxos de dados dos seus sistemas críticos."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "PR.RI-3",
+    "medida": "Implementar dispositivos de deteção de incêndios que se ativam e notificam automaticamente o pessoal indicado em caso de incêndio. Testar periodicamente a eficácia dos controlos de segurança aplicados aos ambientes físicos."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "DE.MC-1",
+    "medida": "Monitorizar os seus sistemas críticos de forma contínua para detetar eventos e indicadores de potenciais incidentes e automaticamente acionar mecanismos de resposta."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "DE.MC-2",
+    "medida": "Para além da monitorização do acesso físico às instalações, monitorizar o acesso físico aos seus sistemas e dispositivos críticos, com alarmes de intrusão física, equipamento de vigilância e equipas de monitorização independentes."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "DE.MC-5",
+    "medida": "Gerir a instalação e suporte de software numa ferramenta centralizada. Criar alarmística relativamente à instalação de software indevido e integrar o processo de alarmística na gestão de incidentes."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "DE.MC-7",
+    "medida": "Efetuar verificações da integridade do hardware dos seus sistemas críticos para detetar eventuais adulterações. É recomendado que a deteção de adulterações do hardware dos sistemas críticos seja incluída no Plano de Resposta a Incidentes. Implementar um sistema de deteção e alerta de eventos de segurança, que permita identificar falsos positivos, com vista a uma melhor deteção e bloqueio de código ou atividades maliciosas."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "DE.AE-1",
+    "medida": "Implementar um sistema automatizado para agregação, correlação e análise dos eventos de segurança detetados."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "DE.AE-2",
+    "medida": "É recomendado que o sistema automatizado para agregação, correlação e análise de eventos de segurança da entidade considere, para os eventos dos ativos críticos, as diversas fontes e sensores existentes. É recomendado que o sistema automatizado para agregação, correlação e análise de eventos de segurança da entidade integre informação relativa a rastreamentos de vulnerabilidades e estatísticas de performance dos sistemas e aplicações."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "DE.AE-3",
+    "medida": "É recomendado que os potenciais impactos dos eventos de segurança detetados no normal funcionamento da entidade, nas operações, nos ativos ou nas pessoas sejam tidos em conta durante o processo de gestão dos riscos."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "RS.GI-3",
+    "medida": "É recomendado que o Plano de Resposta a Incidentes descreva os procedimentos de resposta para os diferentes tipos de incidente definidos na taxonomia de categorização de incidentes. É recomendado que sejam utilizadas ferramentas automatizadas para apoiar na investigação e a avaliação do impacto de incidentes previamente validados."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "RS.AI-1",
+    "medida": "Realizar análises forenses dos artefactos recolhidos para determinar a causa raiz do incidente. Garantir a existência de mecanismos on-demand, internos ou externos para a realização de análises forenses."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "RS.AI-2",
+    "medida": "É recomendado que as ações realizadas durante uma investigação sejam registadas e que a integridade e a proveniência dos registos sejam preservadas."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "RS.AI-3",
+    "medida": "É recomendado que os dados e metadados dos incidentes sejam recolhidos e armazenados e que a sua autenticidade, exatidão e rastreabilidade sejam protegidas."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "RS.AI-4",
+    "medida": "É recomendado que o resultado da análise de incidentes seja considerado na avaliação de impacto do incidente em causa."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "RS.MI-2",
+    "medida": "É recomendado que o Plano de Resposta a Incidentes contenha critérios que permitam declarar a conclusão da resolução do incidente."
+  },
+  {
+    "level": "Elevado",
+    "control_code": "RC.CO-2",
+    "medida": "Implementar uma estratégia de comunicação de crise para mitigar os impactos negativos durante uma crise."
+  }
+]
