@@ -2,7 +2,10 @@
 #
 # Cria (replica) a analise modelo MONARC a partir do modelo "Modelling CASES",
 # chamando a API REST do Front Office -- ou seja, exatamente a logica do
-# zm-core/zm-client (AnrService::createBasedOnModel). Nao escreve SQL.
+# zm-core/zm-client (AnrService::createBasedOnModel). Nao escreve SQL. No fim
+# adiciona a biblioteca da analise os objetos personalizados do modelo e
+# instancia-os na arvore: Departamento de Capacitacao Tecnica e Organizacional
+# > Fornecedor X > Cloud.
 #
 # Sem configuracao: idioma pt, login de admin por omissao, TLS ignorado. O
 # endereco e descoberto no nginx, identificando o bloco "server" cuja pasta
@@ -169,4 +172,59 @@ anr_id="$(pedir_api POST /api/client-anr \
         '{label: $label, model: $model, language: $lang, description: ""}')" \
     | jq -r '.id // empty')"
 [[ -n "$anr_id" ]] || erro "a criacao da analise nao devolveu id"
-echo "Concluido. Nova analise com id: $anr_id"
+echo "  -> analise criada com id $anr_id"
+
+# --- 4. Objetos de biblioteca personalizados --------------------------------
+# Objetos que foram adicionados manualmente ao modelo, recriados aqui para
+# ficarem disponiveis na biblioteca da nova analise. A categoria e resolvida
+# pelo label (os ids diferem entre analises); o asset e o uuid sao herdados do
+# modelo e por isso estaveis. A seguir (seccao 5) sao instanciados na arvore.
+echo "A adicionar objetos de biblioteca personalizados..."
+categorias="$(pedir_api GET "/api/client-anr/$anr_id/objects-categories")"
+
+# id_categoria LABEL -> id da categoria (procura recursiva na arvore de categorias)
+id_categoria() {
+    jq -r --arg L "$1" '[.. | objects | select(.label1? == $L) | .id] | .[0] // empty' <<<"$categorias"
+}
+
+# criar_objeto UUID NOME ASSET_UUID CATEGORIA_LABEL
+criar_objeto() {
+    local uuid="$1" nome="$2" asset="$3" cat_label="$4" cat_id
+    cat_id="$(id_categoria "$cat_label")"
+    [[ -n "$cat_id" ]] || erro "categoria \"$cat_label\" nao encontrada na analise $anr_id."
+    pedir_api POST "/api/client-anr/$anr_id/objects" \
+        "$(jq -n --arg u "$uuid" --arg a "$asset" --argjson c "$cat_id" --arg n "$nome" \
+            '{uuid: $u, asset: $a, category: $c, scope: 1, label1: $n, name1: $n}')" >/dev/null
+    echo "  + $nome"
+}
+
+criar_objeto 5e55cb1a-4ee0-4099-82e3-f748581290b4 "Fornecedor X" \
+    d2023d64-44d1-11e9-a78c-0800277f0571 "Fundamentos"
+criar_objeto 793d0321-71dc-428e-9fbf-a6c64179b14e "Departamento de Capacitação Técnica e Organizacional" \
+    d2023d89-44d1-11e9-a78c-0800277f0571 "Organização"
+criar_objeto ffebe130-1513-49f5-bc9d-6b610818274b "Cloud" \
+    d2023e4b-44d1-11e9-a78c-0800277f0571 "Rede"
+
+# --- 5. Arvore de instancias ------------------------------------------------
+# Instancia os objetos na arvore pretendida:
+#   Departamento de Capacitacao Tecnica e Organizacional > Fornecedor X > Cloud
+# Ao instanciar, o MONARC gera automaticamente as consequencias e os riscos a
+# partir dos AMV do asset, por isso nao e preciso inseri-los manualmente.
+echo "A construir a arvore de instancias..."
+
+# instanciar OBJ_UUID PARENT(id inteiro ou null) -> imprime o id da instancia
+instanciar() {
+    pedir_api POST "/api/client-anr/$anr_id/instances" \
+        "$(jq -n --arg o "$1" --argjson p "$2" '{object: $o, parent: $p, position: null}')" \
+        | jq -r '.id // empty'
+}
+
+i_dep="$(instanciar 793d0321-71dc-428e-9fbf-a6c64179b14e null)"
+[[ -n "$i_dep" ]] || erro "falha ao instanciar \"Departamento de Capacitação Técnica e Organizacional\""
+i_forn="$(instanciar 5e55cb1a-4ee0-4099-82e3-f748581290b4 "$i_dep")"
+[[ -n "$i_forn" ]] || erro "falha ao instanciar \"Fornecedor X\""
+i_cloud="$(instanciar ffebe130-1513-49f5-bc9d-6b610818274b "$i_forn")"
+[[ -n "$i_cloud" ]] || erro "falha ao instanciar \"Cloud\""
+echo "  arvore: Departamento ($i_dep) > Fornecedor X ($i_forn) > Cloud ($i_cloud)"
+
+echo "Concluido. Nova analise modelo com id: $anr_id"
