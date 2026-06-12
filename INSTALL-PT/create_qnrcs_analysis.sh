@@ -241,4 +241,29 @@ i_cloud="$(instanciar ffebe130-1513-49f5-bc9d-6b610818274b "$i_forn")"
 [[ -n "$i_cloud" ]] || erro "falha ao instanciar \"Cloud\""
 echo "  arvore: Departamento ($i_dep) > Fornecedor X ($i_forn) > Cloud ($i_cloud)"
 
+# --- 6. Partilhar a analise com todos os utilizadores (leitura e escrita) ----
+# Cria uma entrada em users_anrs (rwd = 1 -> leitura + escrita) para cada
+# utilizador que ainda nao tenha acesso a esta analise. O criador (admin) ja
+# possui a sua entrada, criada pela API; o NOT EXISTS evita duplicados e torna
+# o passo idempotente. A ligacao e a "orm_cli" de local.php, como na contagem.
+echo "A partilhar a analise com todos os utilizadores (leitura e escrita)..."
+n_partilhas="$(cd "$APP_ROOT" && php -r '
+    $cfg = require $argv[1];
+    $anr = (int) $argv[2];
+    $p = $cfg["doctrine"]["connection"]["orm_cli"]["params"] ?? null;
+    if (!$p) { fwrite(STDERR, "ligacao orm_cli ausente em local.php\n"); exit(2); }
+    $dsn = sprintf("mysql:host=%s;port=%d;dbname=%s", $p["host"], $p["port"] ?? 3306, $p["dbname"]);
+    $pdo = new PDO($dsn, $p["user"], $p["password"], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $sql = "INSERT INTO users_anrs (user_id, anr_id, rwd, creator, created_at)
+            SELECT u.id, :anr, 1, :creator, NOW()
+            FROM users u
+            WHERE NOT EXISTS (
+                SELECT 1 FROM users_anrs ua WHERE ua.user_id = u.id AND ua.anr_id = :anr2
+            )";
+    $st = $pdo->prepare($sql);
+    $st->execute([":anr" => $anr, ":anr2" => $anr, ":creator" => "create_qnrcs_analysis"]);
+    echo $st->rowCount();
+' "$LOCAL_CONFIG" "$anr_id")" || erro "nao foi possivel partilhar a analise com os utilizadores"
+echo "  -> $n_partilhas utilizador(es) com leitura e escrita adicionado(s)."
+
 echo "Concluido. Nova analise modelo com id: $anr_id"
