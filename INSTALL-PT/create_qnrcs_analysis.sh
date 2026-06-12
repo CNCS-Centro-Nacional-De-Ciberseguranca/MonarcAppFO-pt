@@ -162,7 +162,7 @@ echo "  -> 0 analises. OK."
 
 # --- 1. Autenticacao --------------------------------------------------------
 echo "A autenticar como $LOGIN ..."
-TOKEN="$(pedir_api POST /api/auth "$(jq -n --arg l "$LOGIN" --arg p "$PASSWORD" '{login: $l, password: $p}')" \
+TOKEN="$(pedir_api POST /auth "$(jq -n --arg l "$LOGIN" --arg p "$PASSWORD" '{login: $l, password: $p}')" \
     | jq -r '.token // empty')"
 [[ -n "$TOKEN" ]] || erro "a autenticacao nao devolveu token"
 
@@ -183,7 +183,7 @@ echo "  -> id $model_id"
 echo "A criar \"$ANR_LABEL\" a partir do modelo $model_id (clona toda a base de conhecimento; pode demorar)..."
 anr_id="$(pedir_api POST /api/client-anr \
     "$(jq -n --arg label "$ANR_LABEL" --argjson model "$model_id" --argjson lang "$LANGUAGE" \
-        '{label: $label, model: $model, language: $lang, description: ""}')" \
+        '{"label": $label, "model": $model, "language": $lang, "description": ""}')" \
     | jq -r '.id // empty')"
 [[ -n "$anr_id" ]] || erro "a criacao da analise nao devolveu id"
 echo "  -> analise criada com id $anr_id"
