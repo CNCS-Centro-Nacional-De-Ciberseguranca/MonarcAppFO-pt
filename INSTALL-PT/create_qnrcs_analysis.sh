@@ -8,8 +8,8 @@
 # > Fornecedor X > Cloud.
 #
 # Sem configuracao: idioma pt, login de admin por omissao, TLS ignorado. O
-# endereco e descoberto no nginx, identificando o bloco "server" cuja pasta
-# (root) e o Front Office -- isto e, cujo composer.json/package.json referem
+# endereco e descoberto no apache2, identificando o bloco <VirtualHost> cuja
+# pasta (DocumentRoot) e o Front Office -- isto e, cujo composer.json/package.json referem
 # monarc/frontoffice (zm-client) e ng-client, e nao monarc/backoffice /
 # ng-backoffice. Use --base-url para indicar o endereco manualmente.
 #
@@ -31,7 +31,7 @@ readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly APP_ROOT="$(dirname "$SCRIPT_DIR")"
 readonly LOCAL_CONFIG="$APP_ROOT/config/autoload/local.php"
 
-BASE_URL="${MONARC_URL:-}"           # se vazio, e descoberto no nginx
+BASE_URL="${MONARC_URL:-}"           # se vazio, e descoberto no apache2
 TOKEN=""
 
 erro() { echo "erro: $*" >&2; exit 1; }
@@ -52,41 +52,55 @@ eh_front_office_dir() {
     return 0
 }
 
-# Descobre o endereco do Front Office no nginx: percorre cada bloco "server",
-# associa o(s) server_name a root desse bloco, e fica com aqueles cuja pasta e o
-# Front Office (eh_front_office_dir). Prefere, por ordem: host com "monarc",
-# qualquer outro host real, e por fim "localhost".
+# Descobre o endereco do Front Office no apache2: percorre cada bloco
+# <VirtualHost>, associa o(s) ServerName/ServerAlias ao DocumentRoot desse bloco,
+# e fica com aqueles cuja pasta e o Front Office (eh_front_office_dir). O esquema
+# (http/https) e deduzido da porta do VirtualHost (:443) ou de "SSLEngine on".
+# Prefere, por ordem: host com "monarc", qualquer outro host real, e por fim
+# "localhost".
 detetar_base_url() {
-    local ficheiros blocos raiz nomes nomes_fo nome
-    mapfile -t ficheiros < <(find /etc/nginx -type f 2>/dev/null) || true
+    local ficheiros blocos raiz esquema nomes candidatos linha n
+    mapfile -t ficheiros < <(find /etc/apache2 -type f 2>/dev/null) || true
     [[ ${#ficheiros[@]} -gt 0 ]] || return 1
 
-    # Um par "root<TAB>server_names" por bloco server.
+    # Um registo "DocumentRoot<TAB>esquema<TAB>nomes" por bloco <VirtualHost>.
     blocos="$(awk '
-        { line = $0; sub(/#.*/, "", line) }
-        line ~ /(^|[ \t])server([ \t]*\{|[ \t]*$)/ { pendente = 1 }
-        sd != "" && line ~ /^[ \t]*server_name[ \t]/ { t = line; sub(/^[ \t]*server_name[ \t]+/, "", t); sub(/;.*/, "", t); nomes = nomes " " t }
-        sd != "" && line ~ /^[ \t]*root[ \t]/         { t = line; sub(/^[ \t]*root[ \t]+/, "", t); sub(/;.*/, "", t); raiz = t }
-        {
-            for (i = 1; i <= length(line); i++) {
-                c = substr(line, i, 1)
-                if (c == "{") { depth++; if (pendente) { sd = depth; pendente = 0; nomes = ""; raiz = "" } }
-                else if (c == "}") { if (sd != "" && depth == sd) { if (raiz != "") print raiz "\t" nomes; sd = "" } depth-- }
-            }
+        { sub(/#.*/, "", $0) }
+        tolower($0) ~ /<virtualhost[ \t>]/ {
+            invh = 1; nomes = ""; raiz = ""; esquema = "http"; ssl = 0
+            tag = $0; sub(/>.*/, "", tag)
+            if (tag ~ /:443/) esquema = "https"
+            next
+        }
+        tolower($0) ~ /<\/virtualhost>/ {
+            if (invh && raiz != "") { if (ssl) esquema = "https"; print raiz "\t" esquema "\t" nomes }
+            invh = 0; next
+        }
+        invh {
+            d = tolower($1)
+            if (d == "servername")        nomes = nomes " " $2
+            else if (d == "serveralias")  { for (j = 2; j <= NF; j++) nomes = nomes " " $j }
+            else if (d == "documentroot") { r = $2; gsub(/"/, "", r); raiz = r }
+            else if (d == "sslengine" && tolower($2) == "on") ssl = 1
         }
     ' "${ficheiros[@]}" 2>/dev/null)"
 
-    # Guarda os server_name dos blocos cuja pasta servida e o Front Office.
-    nomes_fo=""
-    while IFS=$'\t' read -r raiz nomes; do
-        [[ -n "$raiz" ]] && eh_front_office_dir "$raiz" && nomes_fo+="$nomes "
+    # Para cada bloco cuja pasta servida e o Front Office, guarda "esquema nome".
+    candidatos=""
+    while IFS=$'\t' read -r raiz esquema nomes; do
+        [[ -n "$raiz" ]] && eh_front_office_dir "$raiz" || continue
+        for n in $nomes; do
+            [[ "$n" == "_" ]] && continue
+            candidatos+="$esquema $n"$'\n'
+        done
     done <<<"$blocos"
-    nomes_fo="$(tr ' ' '\n' <<<"$nomes_fo" | grep -vE '^[[:space:]]*$' | grep -vxF '_')"
+    candidatos="$(grep -vE '^[[:space:]]*$' <<<"$candidatos" || true)"
+    [[ -n "$candidatos" ]] || return 1
 
-    nome="$(grep -vix localhost <<<"$nomes_fo" | grep -i monarc | head -n1)"   # 1) host com "monarc"
-    [[ -z "$nome" ]] && nome="$(grep -vix localhost <<<"$nomes_fo" | head -n1)" # 2) qualquer host real
-    [[ -z "$nome" ]] && nome="$(grep -ix  localhost <<<"$nomes_fo" | head -n1)" # 3) localhost
-    [[ -n "$nome" ]] && echo "https://$nome"
+    linha="$(grep -viE ' localhost$' <<<"$candidatos" | grep -i monarc | head -n1)"   # 1) host com "monarc"
+    [[ -z "$linha" ]] && linha="$(grep -viE ' localhost$' <<<"$candidatos" | head -n1)" # 2) qualquer host real
+    [[ -z "$linha" ]] && linha="$(grep -iE  ' localhost$' <<<"$candidatos" | head -n1)" # 3) localhost
+    [[ -n "$linha" ]] && echo "${linha%% *}://${linha#* }"
 }
 
 # pedir_api METODO CAMINHO [corpo-json] -> imprime o corpo; falha se HTTP != 2xx.
@@ -123,10 +137,10 @@ command -v php  >/dev/null 2>&1 || erro "php e necessario"
 # Confirma que o proprio diretorio do script e o Front Office (e nao o BO).
 eh_front_office_dir "$APP_ROOT" || erro "este diretorio nao e o MONARC Front Office; execute a partir do Front Office."
 
-# Endereco: indicado em --base-url, ou descoberto no nginx.
+# Endereco: indicado em --base-url, ou descoberto no apache2.
 if [[ -z "$BASE_URL" ]]; then
     BASE_URL="$(detetar_base_url || true)"
-    [[ -n "$BASE_URL" ]] || erro "nao foi possivel descobrir o endereco do Front Office no nginx; indique --base-url"
+    [[ -n "$BASE_URL" ]] || erro "nao foi possivel descobrir o endereco do Front Office no apache2; indique --base-url"
     echo "Endereco descoberto: $BASE_URL"
 fi
 BASE_URL="${BASE_URL%/}"
