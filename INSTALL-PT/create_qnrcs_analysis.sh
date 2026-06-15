@@ -25,7 +25,7 @@ set -euo pipefail
 readonly LOGIN="${MONARC_LOGIN:-admin@admin.localhost}"
 readonly PASSWORD="${MONARC_PASSWORD:-admin}"
 readonly MODEL_LABEL="Modelling CASES"
-readonly ANR_LABEL="QNRCS – Análise Modelo"
+readonly ANR_LABEL="QNRCS - Análise Modelo"
 readonly LANGUAGE=1                  # 1 = pt
 readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly APP_ROOT="$(dirname "$SCRIPT_DIR")"
