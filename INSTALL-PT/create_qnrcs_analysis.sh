@@ -157,7 +157,7 @@ n_analises="$(cd "$APP_ROOT" && php -r '
 ' "$LOCAL_CONFIG")" || erro "nao foi possivel contar as analises (ver orm_cli em local.php)"
 
 [[ "$n_analises" =~ ^[0-9]+$ ]] || erro "contagem invalida: '$n_analises'"
-[[ "$n_analises" -eq 1 ]] || erro "ja existem $n_analises analise(s); o script so corre num sistema sem analises."
+[[ "$n_analises" -eq 0 ]] || erro "ja existem $n_analises analise(s); o script so corre num sistema sem analises."
 echo "  -> 0 analises. OK."
 
 # --- 1. Autenticacao --------------------------------------------------------
