@@ -182,8 +182,8 @@ echo "  -> id $model_id"
 # --- 3. Criar a analise a partir do modelo ----------------------------------
 echo "A criar \"$ANR_LABEL\" a partir do modelo $model_id (clona toda a base de conhecimento; pode demorar)..."
 anr_id="$(pedir_api POST /api/client-anr \
-    "$(jq -n --arg label "$ANR_LABEL" --argjson model "$model_id" --argjson lang "$LANGUAGE" \
-        '{"label": $label, "model": $model, "language": $lang, "description": ""}')" \
+    "$(jq -n --arg lbl "$ANR_LABEL" --argjson model "$model_id" --argjson lang "$LANGUAGE" \
+        '{"label": $lbl, "model": $model, "language": $lang, "description": ""}')" \
     | jq -r '.id // empty')"
 [[ -n "$anr_id" ]] || erro "a criacao da analise nao devolveu id"
 echo "  -> analise criada com id $anr_id"
@@ -201,23 +201,28 @@ id_categoria() {
     jq -r --arg L "$1" '[.. | objects | select(.label1? == $L) | .id] | .[0] // empty' <<<"$categorias"
 }
 
-# criar_objeto UUID NOME ASSET_UUID CATEGORIA_LABEL
+# criar_objeto NOME ASSET_UUID CATEGORIA_LABEL -> imprime o uuid atribuido pela API.
+# O uuid e gerado pelo servidor (o campo "uuid" enviado e descartado pelo
+# validador), por isso e capturado da resposta para instanciar depois.
 criar_objeto() {
-    local uuid="$1" nome="$2" asset="$3" cat_label="$4" cat_id
+    local nome="$1" asset="$2" cat_label="$3" cat_id resposta uuid
     cat_id="$(id_categoria "$cat_label")"
     [[ -n "$cat_id" ]] || erro "categoria \"$cat_label\" nao encontrada na analise $anr_id."
-    pedir_api POST "/api/client-anr/$anr_id/objects" \
-        "$(jq -n --arg u "$uuid" --arg a "$asset" --argjson c "$cat_id" --arg n "$nome" \
-            '{uuid: $u, asset: $a, category: $c, scope: 1, label1: $n, name1: $n}')" >/dev/null
-    echo "  + $nome"
+    resposta="$(pedir_api POST "/api/client-anr/$anr_id/objects" \
+        "$(jq -n --arg a "$asset" --argjson c "$cat_id" --arg n "$nome" \
+            '{asset: $a, category: $c, scope: 1, label1: $n, name1: $n}')")"
+    uuid="$(jq -r '.id // empty' <<<"$resposta")"
+    [[ -n "$uuid" ]] || erro "a criacao do objeto \"$nome\" nao devolveu uuid"
+    echo "  + $nome (uuid $uuid)" >&2
+    printf '%s' "$uuid"
 }
 
-criar_objeto 5e55cb1a-4ee0-4099-82e3-f748581290b4 "Fornecedor X" \
-    d2023d64-44d1-11e9-a78c-0800277f0571 "Fundamentos"
-criar_objeto 793d0321-71dc-428e-9fbf-a6c64179b14e "Departamento de Capacitação Técnica e Organizacional" \
-    d2023d89-44d1-11e9-a78c-0800277f0571 "Organização"
-criar_objeto ffebe130-1513-49f5-bc9d-6b610818274b "Cloud" \
-    d2023e4b-44d1-11e9-a78c-0800277f0571 "Rede"
+uuid_forn="$(criar_objeto "Fornecedor X" \
+    d2023d64-44d1-11e9-a78c-0800277f0571 "Fundamentos")"
+uuid_dep="$(criar_objeto "Departamento de Capacitação Técnica e Organizacional" \
+    d2023d89-44d1-11e9-a78c-0800277f0571 "Organização")"
+uuid_cloud="$(criar_objeto "Cloud" \
+    d2023e4b-44d1-11e9-a78c-0800277f0571 "Rede")"
 
 # --- 5. Arvore de instancias ------------------------------------------------
 # Instancia os objetos na arvore pretendida:
@@ -233,37 +238,12 @@ instanciar() {
         | jq -r '.id // empty'
 }
 
-i_dep="$(instanciar 793d0321-71dc-428e-9fbf-a6c64179b14e null)"
+i_dep="$(instanciar "$uuid_dep" null)"
 [[ -n "$i_dep" ]] || erro "falha ao instanciar \"Departamento de Capacitação Técnica e Organizacional\""
-i_forn="$(instanciar 5e55cb1a-4ee0-4099-82e3-f748581290b4 "$i_dep")"
+i_forn="$(instanciar "$uuid_forn" "$i_dep")"
 [[ -n "$i_forn" ]] || erro "falha ao instanciar \"Fornecedor X\""
-i_cloud="$(instanciar ffebe130-1513-49f5-bc9d-6b610818274b "$i_forn")"
+i_cloud="$(instanciar "$uuid_cloud" "$i_forn")"
 [[ -n "$i_cloud" ]] || erro "falha ao instanciar \"Cloud\""
 echo "  arvore: Departamento ($i_dep) > Fornecedor X ($i_forn) > Cloud ($i_cloud)"
-
-# --- 6. Partilhar a analise com todos os utilizadores (leitura e escrita) ----
-# Cria uma entrada em users_anrs (rwd = 1 -> leitura + escrita) para cada
-# utilizador que ainda nao tenha acesso a esta analise. O criador (admin) ja
-# possui a sua entrada, criada pela API; o NOT EXISTS evita duplicados e torna
-# o passo idempotente. A ligacao e a "orm_cli" de local.php, como na contagem.
-echo "A partilhar a analise com todos os utilizadores (leitura e escrita)..."
-n_partilhas="$(cd "$APP_ROOT" && php -r '
-    $cfg = require $argv[1];
-    $anr = (int) $argv[2];
-    $p = $cfg["doctrine"]["connection"]["orm_cli"]["params"] ?? null;
-    if (!$p) { fwrite(STDERR, "ligacao orm_cli ausente em local.php\n"); exit(2); }
-    $dsn = sprintf("mysql:host=%s;port=%d;dbname=%s", $p["host"], $p["port"] ?? 3306, $p["dbname"]);
-    $pdo = new PDO($dsn, $p["user"], $p["password"], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-    $sql = "INSERT INTO users_anrs (user_id, anr_id, rwd, creator, created_at)
-            SELECT u.id, :anr, 1, :creator, NOW()
-            FROM users u
-            WHERE NOT EXISTS (
-                SELECT 1 FROM users_anrs ua WHERE ua.user_id = u.id AND ua.anr_id = :anr2
-            )";
-    $st = $pdo->prepare($sql);
-    $st->execute([":anr" => $anr, ":anr2" => $anr, ":creator" => "create_qnrcs_analysis"]);
-    echo $st->rowCount();
-' "$LOCAL_CONFIG" "$anr_id")" || erro "nao foi possivel partilhar a analise com os utilizadores"
-echo "  -> $n_partilhas utilizador(es) com leitura e escrita adicionado(s)."
 
 echo "Concluido. Nova analise modelo com id: $anr_id"
