@@ -11,9 +11,10 @@ Inputs (all files, so the generated migration stays self-contained):
                                      measures.label1, pt-PT); used as the comment.
 
 One recommendation set, one recommendation per control code. The description
-groups the control's conformity levels (Nível Básico / Substancial / Elevado,
-simplified text); the comment is the summarized recommendation (objective, no
-levels); importance = highest level reached. Deterministic uuid5 → idempotent.
+groups the control's conformity levels in order (Básico / Substancial / Elevado)
+as separate paragraphs, without showing the level names; the comment is the
+summarized recommendation (objective); importance = highest level reached.
+Deterministic uuid5 → idempotent.
 """
 import json
 import uuid
@@ -48,14 +49,11 @@ def build_sets(rows, simplified, objectives):
     """A single recommendation set, ONE recommendation per control code.
 
     A control may be required at several conformity levels; all of them are
-    combined into that recommendation's description, each level a block
-    "Nível <level>" + a single line break + the (simplified, obligation-verb-free)
-    measure, with a blank line between levels:
+    combined into that recommendation's description as separate paragraphs, with a
+    blank line between measures:
 
-        Nível Básico
         <medida simplificada>
 
-        Nível Substancial
         <medida simplificada>
 
     The comment is the summarized recommendation — the control objective, with no
@@ -78,7 +76,7 @@ def build_sets(rows, simplified, objectives):
         recs.append({
             "uuid": str(uuid.uuid5(NS, f"rec:{code}")),
             "code": code,
-            "description": "\r\n\r\n".join(f"Nível {lvl}\r\n{med}" for lvl, med in info["levels"]),
+            "description": "\r\n\r\n".join(med for _lvl, med in info["levels"]),
             "comment": objectives[code],
             "importance": max(IMPORTANCE[lvl] for lvl, _ in info["levels"]),
             "position": info["order"] + 1,
@@ -128,16 +126,14 @@ use Phinx\\Migration\\AbstractMigration;
  * host them; users duplicate that analysis to reuse the recommendation library.
  * One recommendation set ("QNRCS – Medidas Mínimas de Cibersegurança") with one
  * recommendation per control code. A control required at several conformity
- * levels combines them in the same description, each level a block:
- *     Nível Básico
+ * levels combines them in the same description as separate paragraphs:
  *     <medida>
  *
- *     Nível Substancial
  *     <medida>
- * (one line break after the header, a blank line between levels). The measures
- * are written without obligation verbs ("deve" → infinitive, or "É recomendado
- * que …"). The comment is the summarized recommendation (the control objective,
- * no levels); importance = the highest level reached; code = the control code.
+ * (a blank line between measures). The measures are written without obligation
+ * verbs ("deve" → infinitive, or "É recomendado que …"). The comment is the
+ * summarized recommendation (the control objective); importance = the highest
+ * level reached; code = the control code.
  *
  * The model ANR is cloned from an existing Portuguese reference analysis (ANR 19
  * "Análise Risco Importação MOSP" by default) so it carries valid scales and is
