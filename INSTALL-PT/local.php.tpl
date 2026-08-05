@@ -76,9 +76,12 @@ return [
 
     'mospApiUrl' => 'https://objects.monarc.lu/api/',
 
+    // Preenchido pelo installation-script: porta publicada pelo contentor
+    // statsservice e token do respetivo cliente 'admin' (vazio se o serviço
+    // de stats não for instalado).
     'statsApi' => [
-        'baseUrl' => 'http://127.0.0.1:5005',
-        'apiKey' => '',
+        'baseUrl' => 'http://127.0.0.1:${STATS_PORT}',
+        'apiKey' => '${APIKEY}',
     ],
 
     'import' => [
