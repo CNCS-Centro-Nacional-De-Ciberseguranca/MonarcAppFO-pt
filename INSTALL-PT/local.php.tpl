@@ -20,18 +20,18 @@ return [
         'connection' => [
             'orm_default' => [
                 'params' => [
-                    'host' => 'localhost',
+                    'host' => '${DBHOST}',
                     'user' => '${DB_USER}',
                     'password' => '${DB_PASSWORD}',
-                    'dbname' => 'monarc_common',
+                    'dbname' => '${DBNAME_COMMON}',
                 ],
             ],
             'orm_cli' => [
                 'params' => [
-                    'host' => 'localhost',
+                    'host' => '${DBHOST}',
                     'user' => '${DB_USER}',
                     'password' => '${DB_PASSWORD}',
-                    'dbname' => 'monarc_cli',
+                    'dbname' => '${DBNAME_CLI}',
                 ],
             ],
         ],
