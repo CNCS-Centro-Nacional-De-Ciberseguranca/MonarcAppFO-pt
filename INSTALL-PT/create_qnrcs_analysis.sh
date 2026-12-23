@@ -108,11 +108,25 @@ pedir_api() {
     local metodo="$1" caminho="$2" corpo="${3:-}"
     local args=(--silent --show-error --insecure -w $'\n%{http_code}'
                 -X "$metodo" -H 'Content-Type: application/json')
-    [[ -n "$TOKEN" ]] && args+=(-H "token: $TOKEN")
-    [[ -n "$corpo" ]] && args+=(--data "$corpo")
 
-    local resposta codigo
-    resposta="$(curl "${args[@]}" "${BASE_URL}${caminho}")" || erro "falha no pedido $metodo $caminho"
+    # Token de sessao e corpo do pedido passados ao curl por ficheiros
+    # temporarios (0600), fora da linha de comandos (visivel com `ps`).
+    local tmp_hdr="" tmp_corpo=""
+    if [[ -n "$TOKEN" ]]; then
+        tmp_hdr="$(mktemp)"
+        printf 'token: %s\n' "$TOKEN" > "$tmp_hdr"
+        args+=(-H "@$tmp_hdr")
+    fi
+    if [[ -n "$corpo" ]]; then
+        tmp_corpo="$(mktemp)"
+        printf '%s' "$corpo" > "$tmp_corpo"
+        args+=(--data-binary "@$tmp_corpo")
+    fi
+
+    local resposta codigo rc=0
+    resposta="$(curl "${args[@]}" "${BASE_URL}${caminho}")" || rc=$?
+    rm -f -- "$tmp_hdr" "$tmp_corpo"
+    [[ "$rc" -eq 0 ]] || erro "falha no pedido $metodo $caminho"
     codigo="${resposta##*$'\n'}"
     corpo="${resposta%$'\n'*}"
     [[ "$codigo" == 2* ]] || erro "$metodo $caminho -> HTTP $codigo"$'\n'"${corpo:0:800}"
@@ -162,7 +176,9 @@ echo "  -> 0 analises. OK."
 
 # --- 1. Autenticacao --------------------------------------------------------
 echo "A autenticar como $LOGIN ..."
-TOKEN="$(pedir_api POST /auth "$(jq -n --arg l "$LOGIN" --arg p "$PASSWORD" '{login: $l, password: $p}')" \
+# Credenciais passadas ao jq por variaveis de ambiente, fora da linha de
+# comandos (visivel com `ps`).
+TOKEN="$(pedir_api POST /auth "$(QNRCS_L="$LOGIN" QNRCS_P="$PASSWORD" jq -n '{login: env.QNRCS_L, password: env.QNRCS_P}')" \
     | jq -r '.token // empty')"
 [[ -n "$TOKEN" ]] || erro "a autenticacao nao devolveu token"
 
